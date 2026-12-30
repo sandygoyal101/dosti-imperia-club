@@ -1,0 +1,452 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Dosti Imperia Club House</title>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=xrsTU9MM9CpKen_AYWIOlwxPYI39IT_eqtZGvAgFLKCxaftjIdPTuQIKzbkge4zQCffgvHBSsdCDJNiHc8LzQ4FiDY2jg2Rp3-OaZm-IpmxjyU8IuwzwyCbdQ-gtFQ01lFS5vbHAkJqSq6PBdXIHjTQj307WHPMKZ3TtLROo7YwYNgx0_lMfPsUmil3DRJRf9-jy7xQH4II5yxOgoD6q8QIVnzjNnQ7WXtPwPQJGa1OFsFz2yY3WBiJfMepY9TJr" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly8xNTM1NTAxMTI2MzEyNzQxLmEubWV0YWFpdXNlcmNvbnRlbnQuY29tL2h0bWw_YXJ0aWZhY3RfdXVpZD0xZTgzZTYzNi1mYjA3LTQwZWQtOTI3ZC1jYTU2OGYxM2MwMWMmZG93bmxvYWQ9SW5kZXguaHRtbCZleHQ9MTc5ODcxMTIwMCZoYXNoPVE1ZnBEQUVvbWJFWm82Z0doWndNVDJ2anp4SWU"/><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<style>
+*{box-sizing:border-box}html,body{height:100%}body{font-family:system-ui,Arial;margin:0;background:#f7f5ef;color:#111}
+header{background:#fff;padding:8px 14px;display:flex;gap:12px;align-items:center;border-bottom:4px solid #e6b800}
+header img{width:110px;height:64px;object-fit:contain}header h1{font-size:18px;margin:0}header p{margin:2px 0;font-size:12px;color:#444}
+.dots span{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.tabs{position:sticky;top:0;background:#fff;border-bottom:3px solid #e6b800;display:flex;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.tabs button{flex:1;background:none;margin:0;padding:8px 2px 10px;border:0;border-radius:0;font-size:11px;font-weight:600;color:#555;cursor:pointer;width:auto}
+.tabs button b{display:block;font-size:20px}.tabs button.active{color:#111;background:#fff8d6}
+.wrap{max-width:560px;margin:12px auto;padding:0 12px 40px}
+@media(min-width:900px){.wrap{max-width:980px}.grid{grid-template-columns:repeat(3,1fr)!important}header h1{font-size:24px}}
+.card{background:#fff;border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.hero{background:linear-gradient(135deg,#111,#2a2a2a);color:#fff;border-radius:20px;padding:30px 20px;margin:10px 0;border-bottom:6px solid #e6b800;text-align:center}
+.hero h2{color:#fff;font-size:26px}.hero p{color:#e6b800}
+.big-card{background:#111;color:#fff;border-radius:18px;padding:18px;margin:10px 0;border-bottom:6px solid #e6b800}
+.big-card h3{color:#e6b800;font-size:20px;margin:0 0 6px}.big-card .small{color:#fff}
+h2{font-size:18px;margin:0 0 8px}h3{font-size:15px;margin:16px 0 6px}
+label{font-size:13px;font-weight:600;display:block;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;font-family:inherit}
+button{width:100%;padding:13px;border:0;border-radius:11px;font-size:15px;font-weight:700;cursor:pointer;margin-top:10px}
+.btn-gold{background:#e6b800;color:#111}.btn-dark{background:#111;color:#fff}.btn-grey{background:#e2e8f0}
+.btn-red{background:#b91c1c;color:#fff}.btn-outline{background:#fff;border:1.5px solid #111;color:#111}
+.small{font-size:12px;color:#475569;line-height:1.5}.green{color:#0f7a4d;font-weight:700}.red{color:#b91c1c;font-weight:700}
+.row{display:flex;gap:8px}.row>*{flex:1}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#fff;border:1px solid #eee;border-top:5px solid #e6b800;border-radius:16px;padding:24px 10px;text-align:center;font-weight:700;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.tile div{font-size:30px;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{border-bottom:1px solid #e2e8f0;padding:8px 4px;text-align:left}
+.chk-big{display:flex;gap:10px;align-items:flex-start;background:#fff8d6;border:2px solid #e6b800;padding:14px;border-radius:12px;margin:10px 0;font-size:14px;font-weight:600}
+.chk-big input{width:24px;height:24px;flex:none}
+.condbox{background:#f8fafc;border:1px solid #cbd5e1;padding:12px;border-radius:12px;margin:10px 0;font-size:12.5px;line-height:1.6}
+.hidden{display:none!important}
+.idbox{background:#fff8d6;padding:10px;border:2px solid #111;border-radius:10px;text-align:center;font-size:16px;font-weight:800;margin:6px 0}
+.lockbox,.parentbox{background:#fff8d6;border:1px solid #e6b800;padding:12px;border-radius:12px;margin-top:12px}
+.okbox{background:#dcfce7;border:1px solid #16a34a;padding:12px;border-radius:10px;margin-top:10px}
+.pendingbox{background:#fff8d6;border:2px solid #e6b800;padding:8px;border-radius:12px;margin:8px 0;text-align:center;font-weight:800}
+.lang{font-size:10px;background:#111;color:#fff;padding:2px 7px;border-radius:10px}
+.lh-head{display:flex;gap:12px;align-items:center;border-bottom:3px solid #c9a227;padding-bottom:8px}
+.lh-head img{width:100px;height:60px;object-fit:contain}.lh-head b{font-size:14px;color:#b8911f;line-height:1.3}
+.lh-foot{border-top:3px solid #c9a227;padding-top:8px;font-size:11px;margin-top:14px;position:relative}
+.lh-bar{height:22px;background:linear-gradient(90deg,#fff 0,#c9a227 18%);margin-top:8px;border-radius:0 0 0 40px}
+.mini{width:auto;padding:6px 10px;margin:2px;font-size:12px}
+.codebox{background:#111;color:#e6b800;padding:16px;border-radius:12px;text-align:center;font-size:34px;font-weight:800;letter-spacing:6px;margin:10px 0}
+@media print{@page{size:A4;margin:8mm}header,.no-print,.tabs,#installBtn,#welcomeBar{display:none!important}
+body{background:#fff}.wrap{max-width:100%;margin:0;padding:0}.card{box-shadow:none;border:none;padding:0;margin:0}
+#printArea{font-size:10px;line-height:1.35}.condbox{font-size:9px;line-height:1.3;padding:6px}}
+</style></head><body>
+<header><img src="logo.jpg" alt=""><div><h1>Dosti Imperia Club House</h1><p>Manpada, Thane</p>
+<p class="dots"><span style="background:#e30613"></span><span style="background:#009fe3"></span><span style="background:#009640"></span><span style="background:#f39200"></span></p></div></header>
+<nav class="tabs no-print">
+<button data-tab="scr-home" class="active" onclick="show('scr-home')"><b>🏠</b>Home</button>
+<button data-tab="scr-family" onclick="show('scr-family')"><b>✍</b>Consent</button>
+<button data-tab="scr-info" onclick="show('scr-info')"><b>ℹ</b>Information</button>
+<button data-tab="scr-profile" onclick="show('scr-profile')"><b>👤</b>Profile</button>
+<button data-tab="scr-admin" onclick="show('scr-admin')"><b>🔒</b>Admin</button></nav>
+<div class="wrap">
+<button id="installBtn" class="btn-dark no-print">INSTALL APP</button>
+<p class="small no-print" id="welcomeBar" style="font-weight:700;margin:8px 2px"></p>
+
+<div id="scr-home"><div class="hero"><h2 id="heroWelcome">Dosti Imperia<br>Club House</h2><p>Banquet - Guest Room - Games - Pool</p></div>
+<div id="noticeBox"></div><div class="grid">
+<div class="tile" onclick="show('scr-family')"><div>✍</div>Consent Form</div>
+<div class="tile" onclick="show('scr-owner')"><div>🔑</div>Owner Approval For Tenant</div>
+<div class="tile" onclick="show('scr-status')"><div>🔍</div>My Status</div>
+<div class="tile" onclick="show('scr-info')"><div>ℹ</div>Information</div>
+<div class="tile" onclick="show('scr-profile')"><div>👤</div>My Profile</div>
+</div></div>
+
+<div id="scr-owner" class="card hidden"><h2>Owner Approval For Tenant</h2>
+<label>Building</label><select id="ownTower" onchange="loadFlatsFor('ownTower','ownFlat')"></select>
+<label>Flat Number</label><select id="ownFlat"></select>
+<label>Owner Name</label><input id="ownName"><label>Owner Mobile</label><input id="ownMobile" maxlength="10" inputmode="numeric">
+<label>Tenant Name</label><input id="ownTenantName"><label>Tenant Mobile</label><input id="ownTenantMobile" maxlength="10" inputmode="numeric">
+<label>Agreement End Date</label><input id="ownAgreementEnd" type="date">
+<button class="btn-gold" onclick="ownerApprove()">GET CODE</button><div id="ownerCodeOut"></div>
+<button class="btn-grey" onclick="show('scr-home')">Back</button></div>
+
+<div id="scr-info" class="hidden"><div id="infoList"></div></div>
+
+<div id="scr-profile" class="card hidden"><h2>Profile</h2><div id="memberLoginBox">
+<label>Consent ID</label><input id="memId"><label>Mobile</label><input id="memMobile" maxlength="10" inputmode="numeric">
+<label>Password</label><input id="memPass" type="password">
+<button class="btn-gold" onclick="memberLogin()">LOGIN</button></div>
+<div id="memberHome" class="hidden"><h2 id="memberWelcome"></h2><div id="profileOut" class="small"></div>
+<div id="profileCond"></div>
+<h3>Change Password</h3><label>Old Password</label><input id="memOldPass" type="password">
+<label>New Password</label><input id="memNewPass" type="password">
+<button class="btn-outline" onclick="memberChangePass()">CHANGE PASSWORD</button>
+<button class="btn-red" onclick="withdrawConsent()">WITHDRAW CONSENT</button>
+<button class="btn-grey" onclick="memberLogout()">LOGOUT</button></div>
+<button class="btn-dark" onclick="show('scr-status')">CHECK MY STATUS</button></div>
+
+<div id="scr-family" class="card hidden"><h2>Step 1 / 3 - Family Details</h2>
+<label>Building</label><select id="tower" onchange="loadFlatsFor('tower','flat')"></select>
+<label>Flat Number</label><select id="flat" onchange="checkFlat()"></select><p class="small" id="flatLockMsg"></p>
+<label>Owner Name</label><input id="ownerName"><label>Owner Mobile</label><input id="ownerMobile" maxlength="10" inputmode="numeric">
+<label>Are You Owner / Tenant?</label><div class="row">
+<button type="button" class="btn-outline" id="btnOwnerOcc" onclick="setOcc('O')">Owner</button>
+<button type="button" class="btn-outline" id="btnTenOcc" onclick="setOcc('T')">Tenant</button></div>
+<div id="tenantCodeBox" class="hidden"><div class="lockbox"><b>Please Contact Owner For Code</b></div>
+<label>Owner Code</label><input id="tenantCode" maxlength="6" inputmode="numeric" placeholder="6 Digit Code">
+<button class="btn-dark" onclick="verifyTenantCode()">CHECK CODE</button><p class="small" id="tenantCodeMsg"></p></div>
+<div id="tenantExpiryBox" class="hidden"><label>Agreement End Date</label><input id="tenantExpiry" type="date" readonly></div>
+<div id="personCountBox" class="hidden"><label>How Many Persons To Add?</label><select id="pCount"></select>
+<button class="btn-gold" onclick="goPersons()">NEXT - ADD PERSONS</button></div>
+<button class="btn-grey" onclick="show('scr-home')">Back</button></div>
+
+<div id="scr-persons" class="card hidden"><h2>Step 2 / 3 - Persons + ID Proof</h2><p class="small" id="personHeader"></p><div id="persons"></div>
+<button class="btn-gold" onclick="goConditions()">NEXT - CONDITIONS</button><button class="btn-grey" onclick="show('scr-family')">Back</button></div>
+
+<div id="scr-conditions" class="card hidden"><h2>Step 3 / 3 - Terms &amp; Conditions</h2><div id="conditionsList"></div>
+<button class="btn-gold" onclick="submitAll()">SUBMIT</button><button class="btn-grey" onclick="show('scr-persons')">Back</button></div>
+
+<div id="scr-confirm" class="card hidden"><div id="printArea">
+<div class="lh-head"><img src="logo.jpg" alt=""><div><b>DOSTI IMPERIA CO-OP HOUSING SOCIETIES FEDERATION LTD</b>
+<div style="font-size:10px;color:#111">REGN.NO. : TNA / (TNA) / GNL / (O) / 2895 / 2024</div></div></div>
+<h2 style="text-align:center;margin-top:10px">Club House Consent - Acknowledgement</h2>
+<p class="small" id="ackDateStamp" style="font-weight:700"></p><div class="pendingbox">PENDING VERIFICATION</div>
+<div class="condbox" style="text-align:center;font-weight:700">Please Carry Original ID Proof And Approach Club House For Registration</div>
+<div id="confirmList"></div><div id="printConditions"></div>
+<div class="lh-foot">fed.dostiimperia@gmail.com<br>Dosti Imperia, Ghodbunder Road, Manpada, Thane 400 610.<div class="lh-bar"></div></div></div>
+<button class="btn-gold no-print" onclick="window.print()">DOWNLOAD / PRINT PDF</button>
+<button class="btn-dark no-print" onclick="show('scr-home')">DONE - HOME</button></div>
+
+<div id="scr-status" class="card hidden"><h2>Check My Status</h2><label>Consent ID</label><input id="checkId">
+<label>Building</label><select id="statusTower" onchange="loadFlatsFor('statusTower','statusFlat')"></select>
+<label>Flat Number</label><select id="statusFlat"></select>
+<label>Mobile</label><input id="checkMobile" maxlength="10" inputmode="numeric">
+<button class="btn-dark" onclick="checkStatus()">CHECK STATUS</button><div id="statusOut" class="small"></div>
+<button class="btn-grey" onclick="show('scr-home')">Back</button></div>
+
+<div id="scr-admin" class="card hidden"><h2>Staff Login</h2>
+<label>Login ID</label><input id="adminLoginId" style="text-transform:uppercase">
+<label>Password</label><input id="adminPass" type="password">
+<button class="btn-dark" onclick="adminLogin()">LOGIN</button><p class="small" id="adminRoleOut" style="font-weight:700"></p>
+<div id="adminPanel" class="hidden"><h2 id="adminWelcome"></h2><p class="small" id="adminCounts"></p>
+<div data-right="notice"><h3>Notice</h3><textarea id="noticeText" rows="3"></textarea>
+<h3>Information</h3><textarea id="infoText" rows="5"></textarea>
+<button class="btn-gold" onclick="saveNotice()">SAVE NOTICE &amp; INFORMATION</button></div>
+<h3>Download</h3>
+<button class="btn-gold" onclick="backupAll()">ONE CLICK BACKUP - XLSX + PDF</button>
+<div class="row"><button class="btn-outline" onclick="downloadBackupXLSX()">BACKUP XLSX</button>
+<button class="btn-outline" onclick="downloadBackupPDF()">BACKUP PDF</button></div>
+<div class="row"><button class="btn-outline" onclick="downloadBlockedXLSX()">BLOCKED XLSX</button>
+<button class="btn-outline" onclick="downloadBlockedPDF()">BLOCKED PDF</button></div>
+<h3>Pending Verification</h3><div id="pendingList" class="small"></div>
+<h3>Face Remove From Machine</h3><div id="machineList" class="small"></div>
+<h3>Change My Password</h3><label>Old Password</label><input id="adminOldPass" type="password">
+<label>New Password</label><input id="adminNewPass" type="password">
+<button class="btn-outline" onclick="adminChangePass()">CHANGE PASSWORD</button>
+<div data-right="refuge"><h3>Refuge Flats</h3><label>Building</label><select id="refTower" onchange="loadRefFlats()"></select>
+<label>Flat</label><select id="refFlat"></select>
+<div class="row"><button class="btn-red" onclick="markRefuge(true)">MARK REFUGE</button>
+<button class="btn-gold" onclick="markRefuge(false)">UNMARK</button></div>
+<p class="small" id="refOut"></p><p class="small">Refuge: <span id="refList"></span></p></div>
+<div data-right="flatChange"><h3>Family Actions</h3><label>Consent ID</label><input id="adminChangeId">
+<label>Reason</label><input id="adminReason">
+<div class="row"><button class="btn-gold" onclick="approveFamily()">APPROVE FULL FAMILY</button>
+<button class="btn-red" onclick="withdrawOwnerApproval()">WITHDRAW OWNER APPROVAL</button></div>
+<label>New Building</label><select id="newTower" onchange="loadFlatsFor('newTower','newFlat',true)"></select>
+<label>New Flat</label><select id="newFlat"></select>
+<button class="btn-outline" onclick="adminFlatChange()">CHANGE FULL FAMILY FLAT</button>
+<p class="small" id="adminChangeOut"></p></div>
+<h3>All Records</h3><input id="adminSearch" oninput="renderAdmin()" placeholder="Search">
+<div style="overflow:auto"><table><tr><th>Flat</th><th>ID</th><th>Name</th><th>Status</th></tr><tbody id="adminRows"></tbody></table></div>
+<button class="btn-grey" onclick="adminLogout()">LOGOUT</button></div>
+<button class="btn-grey" onclick="show('scr-home')">Back</button></div>
+</div>
+<script>
+var SHEET_URL="https://script.google.com/macros/s/AKfycbyADV1om7NZ-9AQ8ZjJe52x-5xdKFgiHOXAmSlg0jnUIUe-F1Y_dV5PPrykpdJ9FPt0Ng/exec";
+var INFO_ITEMS={banquet:["🎉 Banquet",["AC Banquet Hall","Multipurpose Hall","Home Theatre","Mini Theatre"]],
+guest:["🛏 AC Guest Room",["AC Guest Room"]],games:["🎮 Games",["Snooker","Pool Table","Table Tennis","Chess","Carrom","Badminton","Squash","Indoor Games","Tennis","Cricket"]],
+pool:["🏊 Pool",["Swimming Pool","Kids Pool"]],health:["💪 Health",["Gym","Sauna","Spa","Jogging Track"]],
+other:["📚 Other",["Library","Cafe / Coffee Bar","Cafeteria","Kids Play Area"]]};
+window.addEventListener('load',function(){if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});});
+var deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;});
+installBtn.onclick=function(){if(deferredPrompt)deferredPrompt.prompt();else alert('Open In Chrome Browser');};
+if(window.matchMedia('(display-mode: fullscreen)').matches||window.matchMedia('(display-mode: standalone)').matches)installBtn.style.display='none';
+var fsDone=false;function goFull(){if(fsDone)return;fsDone=true;
+try{if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){});}catch(e){}}
+
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function padFlat(f){return('0000'+String(f).replace(/\D/g,'')).slice(-4);}
+function fmtDate(v){if(!v)return'';var m=String(v).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+'/'+m[2]+'/'+m[1]:v;}
+function validMobile(m){return/^[6-9]\d{9}$/.test(String(m||''));}
+function api(data){return fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)}).then(function(r){return r.json();});}
+function buildFlats(n){var l=[];for(var f=1;f<=28;f++)for(var u=1;u<=n;u++)l.push(('0'+f).slice(-2)+('0'+u).slice(-2));return l;}
+var towerFlats={G:buildFlats(8),C:buildFlats(8),E:buildFlats(4),O:buildFlats(4),M:buildFlats(2)};
+var towerNames={G:'GRACIA',E:'ELECIA',C:'CORONA',O:'ORNATA',M:'MAJESTA'};
+var refuge=new Set(),counts={},notice='',infoText='',allRecords=[],machinePending=[];
+var personsData=[],occType='',loggedMember=null,currentUser=null,tenantVerified=false;
+function fillTowers(id,blank){var s=document.getElementById(id);
+s.innerHTML=(blank?'<option value="">-- Select Building --</option>':'')+
+Object.keys(towerNames).map(function(k){return'<option value="'+k+'">'+towerNames[k]+'</option>';}).join('');}
+['ownTower','tower','statusTower'].forEach(function(id){fillTowers(id,true);});
+['refTower','newTower'].forEach(function(id){fillTowers(id,false);});
+function fillFlats(sel,t,showRefuge){var s=document.getElementById(sel);s.innerHTML='';
+towerFlats[t].forEach(function(f){if(!showRefuge&&refuge.has(t+'-'+f))return;
+var o=document.createElement('option');o.value=f;var c=counts[t+'-'+f]||0;
+o.textContent=towerNames[t]+' - '+f+(refuge.has(t+'-'+f)?' - REFUGE':'')+(c?' - '+c+' Registered':'');s.appendChild(o);});}
+function loadFlatsFor(tid,fid,noBlank){var t=document.getElementById(tid).value,f=document.getElementById(fid);
+if(!t){f.innerHTML='<option value="">-- Select Building First --</option>';return;}
+if(noBlank){fillFlats(fid,t);return;}
+f.innerHTML='<option value="">-- Select Flat --</option>';var tmp=f.innerHTML;fillFlats(fid,t);f.innerHTML=tmp+f.innerHTML;}
+function renderInfo(){noticeBox.innerHTML=notice?'<div class="card"><h3>📢 Notice</h3><p class="small">'+esc(notice).replace(/\n/g,'<br>')+'</p></div>':'';
+var h='';Object.keys(INFO_ITEMS).forEach(function(k){var s=INFO_ITEMS[k];
+h+='<div class="'+(k==='banquet'||k==='guest'?'big-card':'card')+'"><h3>'+s[0]+'</h3><p class="small">'+s[1].join(' • ')+'</p></div>';});
+if(infoText)h+='<div class="card"><h2>Information</h2><p class="small">'+esc(infoText).replace(/\n/g,'<br>')+'</p></div>';
+infoList.innerHTML=h;}
+function loadPublic(){fetch(SHEET_URL).then(function(r){return r.json();}).then(function(d){
+refuge=new Set(d.refuge||[]);counts=d.counts||{};notice=d.notice||'';infoText=d.info||'';renderInfo();
+}).catch(function(){renderInfo();});}
+function show(id){document.querySelectorAll('.wrap > div').forEach(function(d){d.classList.add('hidden');});
+document.getElementById(id).classList.remove('hidden');
+document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('active',b.dataset.tab===id);});
+window.scrollTo(0,0);}
+function setWelcome(n){welcomeBar.textContent='Welcome '+n;heroWelcome.innerHTML='Welcome<br>'+esc(n);}
+function ownerApprove(){var t=ownTower.value,f=ownFlat.value;
+if(!t||!f)return alert('Select Building And Flat');
+api({action:'ownerApprove',tower:t,flat:f,ownerName:ownName.value.trim().toUpperCase(),ownerMobile:ownMobile.value.trim(),
+tenantName:ownTenantName.value.trim().toUpperCase(),tenantMobile:ownTenantMobile.value.trim(),agreementEnd:ownAgreementEnd.value})
+.then(function(d){if(!d.ok)return alert(d.error);
+ownerCodeOut.innerHTML='<div class="okbox"><b>Approval Done</b><div class="codebox">'+d.code+'</div><span class="small">'+towerNames[t]+' - '+padFlat(f)+'</span></div>';})
+.catch(function(){alert('Failed');});}
+function checkFlat(){tenantVerified=false;tenantCode.value='';tenantCodeMsg.textContent='';
+var c=counts[tower.value+'-'+flat.value]||0;
+flatLockMsg.innerHTML=flat.value?'<span class="green">'+(c?c+' Persons Already Registered':'Flat Available')+'</span>':'';}
+function showPersonCount(){personCountBox.classList.remove('hidden');
+var max=occType==='O'?6:4;pCount.innerHTML='';
+for(var i=1;i<=max;i++){var o=document.createElement('option');o.value=i;o.textContent=i;pCount.appendChild(o);}}
+function setOcc(v){if(!tower.value||!flat.value)return alert('Select Building And Flat');
+occType=v;tenantVerified=false;ownerName.value=ownerName.value.trim().toUpperCase();
+btnOwnerOcc.style.cssText=v==='O'?'background:#111;color:#fff':'';btnTenOcc.style.cssText=v==='T'?'background:#111;color:#fff':'';
+tenantCodeBox.classList.toggle('hidden',v!=='T');tenantExpiryBox.classList.toggle('hidden',v!=='T');
+personCountBox.classList.add('hidden');
+if(v==='O'){if(!ownerName.value)return alert('Enter Owner Name');
+if(!validMobile(ownerMobile.value.trim()))return alert('Enter Valid Owner Mobile');showPersonCount();}}
+function verifyTenantCode(){if(tenantCode.value.trim().length!==6)return alert('Enter 6 Digit Code');
+tenantCodeMsg.textContent='Checking...';
+api({action:'checkTenantCode',tower:tower.value,flat:flat.value,code:tenantCode.value.trim()}).then(function(d){
+if(!d.ok){tenantVerified=false;tenantCodeMsg.innerHTML='<span class="red">'+esc(d.error)+'</span>';return;}
+tenantVerified=true;ownerName.value=d.ownerName;ownerMobile.value=d.ownerMobile;tenantExpiry.value=d.agreementEnd;
+tenantCodeMsg.innerHTML='<span class="green">Code Correct - Owner: '+esc(d.ownerName)+'</span>';showPersonCount();})
+.catch(function(){alert('Failed');});}
+function ageOf(dob){if(!dob)return-1;var d=new Date(dob+'T00:00:00'),n=new Date(),a=n.getFullYear()-d.getFullYear(),m=n.getMonth()-d.getMonth();
+if(m<0||(m===0&&n.getDate()<d.getDate()))a--;return a;}
+function fieldVal(p,f){var el=document.querySelector('#persons [data-p="'+p+'"][data-f="'+f+'"]');return el?el.value.trim():'';}
+function refreshParentOptions(){for(var k=0;k<personsData.length;k++){var sel=document.getElementById('parentSelect'+k);if(!sel)continue;
+var cur=sel.value,h='<option value="">-- Select Parent --</option>';
+for(var j=0;j<personsData.length;j++){if(j===k)continue;var n=fieldVal(j,'name').toUpperCase(),dob=fieldVal(j,'dob');
+if(n&&dob&&ageOf(dob)>=18)h+='<option value="'+esc(n)+'" data-mobile="'+esc(fieldVal(j,'mobile'))+'">'+esc(n)+'</option>';}
+h+='<option value="__OTHER__">Other Parent</option>';sel.innerHTML=h;if(cur)sel.value=cur;}}
+function checkDob(k){var dob=fieldVal(k,'dob'),box=document.getElementById('parentBox'+k);
+var child=dob&&ageOf(dob)>=0&&ageOf(dob)<18;box.classList.toggle('hidden',!child);if(child)refreshParentOptions();}
+function parentSelected(k){var sel=document.getElementById('parentSelect'+k);
+var n=document.querySelector('#persons [data-p="'+k+'"][data-f="parentName"]'),
+m=document.querySelector('#persons [data-p="'+k+'"][data-f="parentMobile"]');
+if(sel.value==='__OTHER__'){n.value='';m.value='';n.focus();return;}
+n.value=sel.value;m.value=sel.options[sel.selectedIndex].getAttribute('data-mobile')||'';}
+function goPersons(){if(occType==='T'&&!tenantVerified)return alert('Please Contact Owner For Code');
+var cnt=parseInt(pCount.value);personsData=[];var h='';
+var opts='<option value="">-- Select ID Proof --</option><option>Aadhaar</option><option>Driving License</option><option>Passport</option><option>Voter ID</option><option>Other Document</option>';
+for(var k=0;k<cnt;k++){personsData.push({});
+var preN=(k===0&&occType==='O')?esc(ownerName.value.trim().toUpperCase()):'';
+var preM=(k===0&&occType==='O')?esc(ownerMobile.value.trim()):'';
+h+='<div style="border:1px solid #e2e8f0;padding:12px;border-radius:12px;margin:8px 0"><h3>Person '+(k+1)+'</h3>'
++'<label>Name</label><input data-p="'+k+'" data-f="name" value="'+preN+'" oninput="this.value=this.value.toUpperCase();refreshParentOptions()">'
++'<label>Date Of Birth</label><input data-p="'+k+'" data-f="dob" type="date" max="'+new Date().toISOString().slice(0,10)+'" onchange="checkDob('+k+');refreshParentOptions()">'
++'<label>Mobile</label><input data-p="'+k+'" data-f="mobile" value="'+preM+'" maxlength="10" inputmode="numeric" oninput="refreshParentOptions()">'
++'<label>ID Proof</label><select data-p="'+k+'" data-f="idType">'+opts+'</select>'
++'<label>Last 4 Digits</label><input data-p="'+k+'" data-f="last4" maxlength="4" inputmode="numeric">'
++'<div id="parentBox'+k+'" class="parentbox hidden"><h3 style="margin:0">Parent Details</h3>'
++'<label>Select Parent</label><select id="parentSelect'+k+'" onchange="parentSelected('+k+')"></select>'
++'<label>Parent Name</label><input data-p="'+k+'" data-f="parentName" oninput="this.value=this.value.toUpperCase()">'
++'<label>Parent Mobile</label><input data-p="'+k+'" data-f="parentMobile" maxlength="10" inputmode="numeric"></div></div>';}
+persons.innerHTML=h;personHeader.textContent=towerNames[tower.value]+' - Flat '+padFlat(flat.value)+' - '+(occType==='O'?'Owner':'Tenant');
+show('scr-persons');}
+var COND='<b>1.</b> <span class="lang">ENGLISH</span> Face data is for entry at Club House only.<br><span class="lang">हिंदी</span> चेहरे का डेटा केवल क्लब हाउस में प्रवेश के लिए है।<br><span class="lang">मराठी</span> चेहऱ्याचा डेटा फक्त क्लब हाऊस प्रवेशासाठी आहे।<br><br>'
++'<b>2.</b> <span class="lang">ENGLISH</span> Face data will be stored in Club House data only.<br><span class="lang">हिंदी</span> चेहरे का डेटा केवल क्लब हाउस के डेटा में ही संग्रहित होगा।<br><span class="lang">मराठी</span> चेहऱ्याचा डेटा फक्त क्लब हाऊसच्या डेटामध्येच साठवला जाईल।<br><br>'
++'<b>3.</b> <span class="lang">ENGLISH</span> I can withdraw consent anytime by written letter to Federation and My data will be deleted within 30 days. Logs will be kept for future purpose.<br><span class="lang">हिंदी</span> मैं कभी भी फेडरेशन को लिखित पत्र देकर अपनी सहमति वापस ले सकता / सकती हूँ और मेरा डेटा 30 दिनों के भीतर हटा दिया जाएगा। लॉग भविष्य के लिए रखे जाएंगे।<br><span class="lang">मराठी</span> मी कधीही फेडरेशनला लेखी पत्र देऊन माझी संमती मागे घेऊ शकतो / शकते आणि माझा डेटा 30 दिवसांच्या आत हटवला जाईल। लॉग भविष्यातील वापरासाठी ठेवले जातील।<br><br>'
++'<b>4.</b> <span class="lang">ENGLISH</span> Parents will be responsible for my children\'s consent too.<br><span class="lang">हिंदी</span> मेरे बच्चों की सहमति के लिए भी माता-पिता जिम्मेदार होंगे।<br><span class="lang">मराठी</span> माझ्या मुलांच्या संमतीसाठी सुद्धा पालक जबाबदार राहतील।';
+var AGREE='I have read all 4 conditions together and agreed<br><span style="font-weight:400;font-size:13px">मैंने सभी 4 शर्तें एक साथ पढ़ीं और सहमत हूँ।<br>मी सर्व 4 अटी एकत्र वाचल्या आणि सहमत आहे।</span>';
+function goConditions(){document.querySelectorAll('#persons [data-p]').forEach(function(el){
+var v=el.value.trim();if(el.dataset.f==='name'||el.dataset.f==='parentName')v=v.toUpperCase();
+personsData[+el.dataset.p][el.dataset.f]=v;});
+for(var p=0;p<personsData.length;p++){var pr=personsData[p];
+if(!pr.name||!pr.dob||!/^\d{4}$/.test(pr.last4)||!pr.idType)return alert('Person '+(p+1)+': Fill All Details');
+var a=ageOf(pr.dob);if(a<0||a>120)return alert('Person '+(p+1)+': Wrong Date Of Birth');
+pr.age=a;pr.type=a<18?'CHILD':'ADULT';
+if(pr.type==='CHILD'){if(!pr.parentName||!validMobile(pr.parentMobile))return alert('Person '+(p+1)+': Parent Details Required');
+if(pr.mobile&&!validMobile(pr.mobile))return alert('Person '+(p+1)+': Invalid Mobile');if(!pr.mobile)pr.mobile=pr.parentMobile;}
+else{pr.parentName='';pr.parentMobile='';if(!validMobile(pr.mobile))return alert('Person '+(p+1)+': Invalid Mobile');}
+if(occType==='T'&&pr.mobile===ownerMobile.value.trim())return alert('Tenant Mobile And Owner Mobile Cannot Be Same');}
+conditionsList.innerHTML=personsData.map(function(pr,q){
+return'<div style="border:1px solid #e2e8f0;padding:12px;border-radius:12px;margin:10px 0"><h3>Person '+(q+1)+' - '+esc(pr.name)+' - '+pr.type
++(pr.type==='CHILD'?'<br><span class="small">Parent: '+esc(pr.parentName)+' - '+esc(pr.parentMobile)+'</span>':'')
++'</h3><div class="condbox">'+COND+'</div><label class="chk-big"><input type="checkbox" data-cond="'+q+'"><span>'+AGREE+'</span></label>'
++(pr.type==='CHILD'?'<label class="chk-big"><input type="checkbox" data-parent-cond="'+q+'"><span>Parent Consent: I, '+esc(pr.parentName)+', agree for my child '+esc(pr.name)+'<br><span style="font-weight:400;font-size:13px">मैं, '+esc(pr.parentName)+', अपने बच्चे '+esc(pr.name)+' के लिए सहमत हूँ।<br>मी, '+esc(pr.parentName)+', माझ्या मुलासाठी '+esc(pr.name)+' संमती देतो / देते।</span></span></label>':'')
++'</div>';}).join('');show('scr-conditions');}
+function submitAll(){var ok=true;
+document.querySelectorAll('[data-cond]').forEach(function(c){personsData[+c.dataset.cond].agreed=c.checked;if(!c.checked)ok=false;});
+if(!ok)return alert('Tick Agree For All Persons');
+var pok=true;document.querySelectorAll('[data-parent-cond]').forEach(function(c){
+personsData[+c.dataset.parentCond].parentAgreed=c.checked;if(!c.checked)pok=false;});
+if(!pok)return alert('Parent Consent Required');
+api({action:'submit',tower:tower.value,flat:flat.value,occ:occType,ownerName:ownerName.value.trim().toUpperCase(),
+ownerMobile:ownerMobile.value.trim(),tenantExpiry:occType==='T'?tenantExpiry.value:'',
+tenantCode:occType==='T'?tenantCode.value.trim():'',persons:personsData}).then(function(d){
+if(!d.ok)return alert(d.error);tenantVerified=false;
+confirmList.innerHTML=d.records.map(function(r){return'<div class="idbox">'+r.id
++'<div style="font-size:11px;font-weight:600">'+esc(r.name)+' - '+r.type+' - Mobile '+r.mobile+' - '+esc(r.idType)+' Last 4 '+r.last4
++(r.parentMobile?' - Parent '+esc(r.parentName)+' '+r.parentMobile:'')+'</div></div>';}).join('');
+ackDateStamp.textContent='Date Stamp: '+d.dateStamp+' - '+towerNames[tower.value]+' - '+padFlat(flat.value)+' - '+(occType==='O'?'Owner':'Tenant');
+printConditions.innerHTML='<div class="condbox"><b>Terms &amp; Conditions</b><br><br>'+COND+'<br><br><b>Agreed:</b> '+AGREE+'<br><b>Status:</b> PENDING VERIFICATION</div>';
+loadPublic();show('scr-confirm');}).catch(function(){alert('Failed');});}
+function checkStatus(){api({action:'checkStatus',id:checkId.value.trim().toUpperCase(),tower:statusTower.value,
+flat:statusFlat.value,mobile:checkMobile.value.trim()}).then(function(d){
+if(!d.ok)return alert(d.error);
+statusOut.innerHTML=d.records.length?d.records.map(function(r){
+return'<div style="border:1px solid #e2e8f0;padding:10px;border-radius:10px;margin:8px 0"><b>'+r.id+'</b><br>'+esc(r.name)
++'<br>'+towerNames[r.tower]+' - '+padFlat(r.flat)+'<br>Status: <b>'+r.status+'</b>'
++(r.parentMobile?'<br>Parent: '+esc(r.parentName)+' - '+esc(r.parentMobile):'')+'<br>Date: '+r.dateStamp+'</div>';}).join(''):'Not Found';})
+.catch(function(){alert('Failed');});}
+function memberLogin(){api({action:'memberLogin',id:memId.value.trim().toUpperCase(),mobile:memMobile.value.trim(),password:memPass.value})
+.then(function(d){if(!d.ok)return alert(d.error);loggedMember=d.record;
+memberLoginBox.classList.add('hidden');memberHome.classList.remove('hidden');
+memberWelcome.textContent='Welcome '+d.record.name;setWelcome(d.record.name);
+profileOut.innerHTML='<p><b>'+esc(d.record.name)+'</b><br>'+d.record.id+'<br>'+towerNames[d.record.tower]+' - '+padFlat(d.record.flat)+' - '+d.record.status
++'<br>DOB: '+fmtDate(d.record.dob)+'<br>Mobile: '+esc(d.record.mobile)
++(d.record.parentMobile?'<br>Parent: '+esc(d.record.parentName)+' - '+esc(d.record.parentMobile):'')
++(d.record.tenantExpiry?'<br>Agreement End: '+fmtDate(d.record.tenantExpiry):'')+'<br>'+d.record.dateStamp+'</p>';
+profileCond.innerHTML='<div class="condbox"><b>Terms &amp; Conditions</b><br><br>'+COND+'<br><br><b>Agreed:</b> '+AGREE+'</div>';})
+.catch(function(){alert('Failed');});}
+function memberChangePass(){if(!loggedMember)return alert('Please Login First');
+api({action:'memberChangePass',id:loggedMember.id,oldPassword:memOldPass.value,newPassword:memNewPass.value})
+.then(function(d){if(!d.ok)return alert(d.error);memOldPass.value='';memNewPass.value='';alert('Password Changed');});}
+function withdrawConsent(){if(!loggedMember||!confirm('Withdraw Consent?'))return;
+api({action:'withdraw',id:loggedMember.id,mobile:loggedMember.mobile}).then(function(d){
+if(!d.ok)return alert(d.error);alert('Request Sent');});}
+function memberLogout(){loggedMember=null;memberHome.classList.add('hidden');memberLoginBox.classList.remove('hidden');
+welcomeBar.textContent='';heroWelcome.innerHTML='Dosti Imperia<br>Club House';}
+function hasRight(r){return currentUser&&currentUser.rights.indexOf(r)>=0;}
+function applyRights(){document.querySelectorAll('[data-right]').forEach(function(el){
+el.style.display=hasRight(el.dataset.right)?'':'none';});}
+function adminLogin(){api({action:'login',loginId:adminLoginId.value.trim().toUpperCase(),password:adminPass.value})
+.then(function(d){if(!d.ok)return alert(d.error);currentUser=d;adminPass.value='';
+adminPanel.classList.remove('hidden');adminWelcome.textContent='Welcome '+d.name;
+adminRoleOut.textContent='Logged In: '+d.loginId+' ('+d.role+')';setWelcome(d.name);
+applyRights();loadAdmin();}).catch(function(){alert('Failed');});}
+function loadAdmin(){api({action:'adminData',token:currentUser.token}).then(function(d){
+if(!d.ok)return alert(d.error);allRecords=d.records;machinePending=d.machinePending;
+refuge=new Set(d.refuge);notice=d.notice;infoText=d.info;
+noticeText.value=notice;infoText.value=infoText;renderInfo();loadRefFlats();loadFlatsFor('newTower','newFlat',true);renderAdmin();});}
+function adminLogout(){currentUser=null;allRecords=[];adminPanel.classList.add('hidden');adminRoleOut.textContent='';
+welcomeBar.textContent='';heroWelcome.innerHTML='Dosti Imperia<br>Club House';show('scr-home');}
+function adminChangePass(){api({action:'changeMyPassword',token:currentUser.token,oldPassword:adminOldPass.value,newPassword:adminNewPass.value})
+.then(function(d){if(!d.ok)return alert(d.error);adminOldPass.value='';adminNewPass.value='';alert('Password Changed');});}
+function saveNotice(){api({action:'setNotice',token:currentUser.token,notice:noticeText.value,info:infoText.value})
+.then(function(d){if(!d.ok)return alert(d.error);notice=noticeText.value;infoText=infoText.value;renderInfo();alert('Saved');});}
+function updateCounts(){adminCounts.textContent='Total 728 - Refuge '+refuge.size+' - Residential '+(728-refuge.size)
++' - Records '+allRecords.length+' - Pending '+allRecords.filter(function(r){return r.status==='PENDING VERIFICATION';}).length
++' - Face Remove Pending '+machinePending.length;}
+function loadRefFlats(){fillFlats('refFlat',refTower.value,true);refList.textContent=Array.from(refuge).join(', ')||'None';}
+function markRefuge(isRef){var key=refTower.value+'-'+refFlat.value;
+isRef?refuge.add(key):refuge.delete(key);
+api({action:'syncLists',token:currentUser.token,refuge:Array.from(refuge),locked:[]}).then(function(d){
+if(!d.ok)return alert(d.error);refOut.textContent=(isRef?'Marked Refuge: ':'Unmarked: ')+key;loadRefFlats();updateCounts();});}
+function setStatus(id,status,reason){api({action:'updateStatus',token:currentUser.token,id:id,status:status,reason:reason||''})
+.then(function(d){if(!d.ok)return alert(d.error);loadAdmin();});}
+function approveOne(id){setStatus(id,'ACTIVE','Original ID Checked And Face Registered At Club House');}
+function rejectOne(id){var r=prompt('Reason For Reject');if(r!==null)setStatus(id,'REJECTED',r);}
+function removeOne(id){var r=prompt('Reason For Remove');if(r!==null)setStatus(id,'REMOVED',r);}
+function blockOne(id){var r=allRecords.find(function(x){return x.id===id;});
+if(r.status==='ACTIVE'){var reason=prompt('Reason For Block');if(reason!==null)setStatus(id,'BLOCKED',reason);}
+else setStatus(id,'ACTIVE',r.status==='BLOCKED'?'Unblocked':'Original ID Checked And Face Registered At Club House');}
+function familyOf(id){var r=allRecords.find(function(x){return x.id===id;});if(!r)return[];
+return allRecords.filter(function(x){return x.flatKey===r.flatKey&&(x.status==='ACTIVE'||x.status==='PENDING VERIFICATION');});}
+function approveFamily(){var fam=familyOf(adminChangeId.value.trim().toUpperCase());
+var ids=fam.filter(function(r){return r.status==='PENDING VERIFICATION';}).map(function(r){return r.id;});
+if(!ids.length)return alert('No Pending Person In Family');
+api({action:'statusMany',token:currentUser.token,ids:ids,status:'ACTIVE',reason:'Full Family Original ID Checked And Face Registered'})
+.then(function(d){if(!d.ok)return alert(d.error);adminChangeOut.textContent='Approved '+ids.length+' Persons';loadAdmin();});}
+function withdrawOwnerApproval(){var fam=familyOf(adminChangeId.value.trim().toUpperCase());
+if(!fam.length)return alert('Enter Valid ID');if(fam[0].occ!=='T')return alert('Not A Tenant Family');
+var reason=adminReason.value.trim()||prompt('Reason');if(!reason||!confirm('Withdraw Owner Approval?'))return;
+api({action:'statusMany',token:currentUser.token,ids:fam.map(function(r){return r.id;}),status:'OWNER WITHDRAWN',reason:reason})
+.then(function(d){if(!d.ok)return alert(d.error);adminChangeOut.textContent='Owner Approval Withdrawn';loadAdmin();});}
+function adminFlatChange(){var fam=familyOf(adminChangeId.value.trim().toUpperCase());
+if(!fam.length)return alert('Enter Valid ID');
+api({action:'flatChange',token:currentUser.token,oldIds:fam.map(function(r){return r.id;}),
+newTower:newTower.value,newFlat:newFlat.value}).then(function(d){
+if(!d.ok)return alert(d.error);adminChangeOut.textContent='Full Family Changed - Pending Verification';loadAdmin();});}
+function machineDone(id){api({action:'machineDone',token:currentUser.token,id:id})
+.then(function(d){if(!d.ok)return alert(d.error);loadAdmin();});}
+function backupRows(list){return(list||allRecords).map(function(r){return{"Date Stamp":r.dateStamp,"Consent ID":r.id,
+Building:towerNames[r.tower],Flat:padFlat(r.flat),"Owner/Tenant":r.occ==='O'?'Owner':'Tenant',
+"Owner Name":r.ownerName,"Owner Mobile":r.ownerMobile,"Owner Consent Mobile":r.occ==='T'?(r.ownerConsentMobile||r.ownerMobile):'',
+"Person No":r.personNo,"Person Name":r.name,DOB:fmtDate(r.dob),Age:r.age||'',"Adult/Child":r.type,
+"Person Mobile":r.mobile,"Parent Name":r.parentName||'',"Parent Mobile":r.parentMobile||'',
+"ID Proof":r.idType,"ID Last 4":('0000'+String(r.last4)).slice(-4),Conditions:'YES',Status:r.status};});}
+function downloadXLSX(rows,name){if(!hasRight('download'))return alert('No Permission');
+if(!rows.length)return alert('No Records');var ws=XLSX.utils.json_to_sheet(rows);
+Object.keys(ws).forEach(function(c){if(c[0]!=='!'&&ws[c].v&&/^\d{4}$/.test(String(ws[c].v))){ws[c].t='s';ws[c].z='@';}});
+var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'DIFED_Consent');
+XLSX.writeFile(wb,name+'_'+new Date().toISOString().slice(0,10)+'.xlsx');}
+function downloadPDF(rows,name){if(!hasRight('download'))return alert('No Permission');
+if(!rows.length)return alert('No Records');
+var doc=new window.jspdf.jsPDF('l','mm','a4');doc.setFontSize(13);
+doc.text('DOSTI IMPERIA CO-OP HOUSING SOCIETIES FEDERATION LTD',10,12);doc.setFontSize(9);
+doc.text('Club House Consent - '+new Date().toLocaleString('en-IN')+' - Records: '+rows.length,10,19);
+var head=[['Date','ID','Building','Flat','O/T','Owner','Owner Mob','Person','DOB','Type','Mobile','Parent','Parent Mob','ID','Last4','Status']];
+var body=rows.map(function(r){return[r["Date Stamp"],r["Consent ID"],r.Building,r.Flat,r["Owner/Tenant"],r["Owner Name"],r["Owner Mobile"],r["Person Name"],r.DOB,r["Adult/Child"],r["Person Mobile"],r["Parent Name"],r["Parent Mobile"],r["ID Proof"],r["ID Last 4"],r.Status];});
+doc.autoTable({startY:24,head:head,body:body,styles:{fontSize:5.5,cellPadding:1},headStyles:{fillColor:[17,17,17]}});
+doc.save(name+'_'+new Date().toISOString().slice(0,10)+'.pdf');}
+function blockedRows(){return backupRows(allRecords.filter(function(r){
+return['BLOCKED','REMOVED','OWNER WITHDRAWN','REJECTED','FLAT TRANSFERRED','EXPIRED'].indexOf(r.status)>=0;}));}
+function downloadBackupXLSX(){downloadXLSX(backupRows(),'DIFED_Backup');}
+function downloadBackupPDF(){downloadPDF(backupRows(),'DIFED_Backup');}
+function downloadBlockedXLSX(){downloadXLSX(blockedRows(),'DIFED_Blocked_List');}
+function downloadBlockedPDF(){downloadPDF(blockedRows(),'DIFED_Blocked_List');}
+function backupAll(){downloadBackupXLSX();setTimeout(downloadBackupPDF,600);}
+function renderAdmin(){updateCounts();applyRights();
+var pending=allRecords.filter(function(r){return r.status==='PENDING VERIFICATION';});
+pendingList.innerHTML=pending.length?pending.map(function(r){
+return'<div style="border:1px solid #e2e8f0;padding:10px;border-radius:10px;margin:8px 0"><b>'+r.id+'</b> - '+esc(r.name)
++'<br>'+towerNames[r.tower]+' - '+padFlat(r.flat)+' - '+(r.occ==='O'?'Owner':'Tenant')
++'<br>Mobile: '+r.mobile+' - '+esc(r.idType)+' Last 4: '+r.last4
++(r.parentMobile?'<br>Parent: '+esc(r.parentName)+' - '+esc(r.parentMobile):'')
++(hasRight('approve')?'<br><button class="btn-gold mini" onclick="approveOne(\''+r.id+'\')">APPROVE</button>':'')
++(hasRight('reject')?'<button class="btn-red mini" onclick="rejectOne(\''+r.id+'\')">REJECT</button>':'')+'</div>';}).join(''):'No Pending Verification';
+machineList.innerHTML=machinePending.length?machinePending.map(function(x){
+return'<div style="border:1px solid #e2e8f0;padding:10px;border-radius:10px;margin:8px 0"><b>'+x.id+'</b> - '+esc(x.name)
++'<br>'+esc(x.flat)+' - '+esc(x.action)+'<br>'+esc(x.date)
++(hasRight('machine')?'<br><button class="btn-dark mini" onclick="machineDone(\''+x.id+'\')">FACE REMOVED</button>':'')+'</div>';}).join(''):'No Face Remove Pending';
+var q=(adminSearch.value||'').toLowerCase();
+var rows=allRecords.filter(function(r){return!q||(r.id+r.name+padFlat(r.flat)+r.mobile+(r.ownerMobile||'')+(r.parentMobile||'')).toLowerCase().includes(q);});
+adminRows.innerHTML=rows.length?rows.map(function(r){
+return'<tr><td>'+r.tower+'-'+padFlat(r.flat)+'</td><td>'+r.id+'</td><td>'+esc(r.name)+'<br><span class="small">'+esc(r.ownerName||'')+' - '+(r.ownerMobile||'')
++(r.parentMobile?'<br>Parent: '+esc(r.parentName)+' - '+esc(r.parentMobile):'')+'</span></td><td>'+r.status
++'<br><button class="btn-outline mini" onclick="blockOne(\''+r.id+'\')">'+(r.status==='ACTIVE'?'Block':r.status==='BLOCKED'?'Unblock':'Approve')+'</button>'
++(hasRight('remove')?'<button class="btn-red mini" onclick="removeOne(\''+r.id+'\')">Remove</button>':'')+'</td></tr>';}).join('')
+:'<tr><td colspan="4">No Records</td></tr>';}
+loadPublic();renderInfo();
+</script></body></html>
